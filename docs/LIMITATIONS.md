@@ -1,8 +1,6 @@
-# Void (Cerebroid): known limitations
+# Known limitations
 
-Every behaviour below is known, intentional or accepted, and disclosed before the Attack Phase. The same items
-appear in the README ([section 11, Known limitations](README.md#11-known-limitations)). Grouped by bug report
-category.
+Everything below is a known, intentional or accepted behaviour of Cerebroid, grouped by area.
 
 ## Login and access control
 - **Shared test accounts.** `evaluator`, `doctor` and `reviewer` and their passwords are published on purpose, so
@@ -12,7 +10,7 @@ category.
   personal accounts.
 - **Account lockout.** 5 failed logins lock a real account for 15 minutes, so anyone who knows a username can lock
   that account for 15 minutes. The synthetic test accounts are exempt: their passwords are public, so locking them
-  would only lock evaluators out.
+  would only lock out everyone trying the demo.
 - **Failed-login limit per client IP.** 30 failed attempts per 5 minutes, then wrong passwords get
   `429 RATE_LIMITED` with `Retry-After`. Successful sign-ins never count, and a correct password still signs in
   from a limited address, because many people share one public address (a campus network). The limit is in
@@ -30,7 +28,7 @@ category.
   cookie. The refresh cookie is `SameSite=Strict`, HttpOnly and scoped to `/api/v1/auth`.
 
 ## Information exposure
-- `GET /openapi.json` is public on purpose, so evaluators can explore the API. The public deployment has no `/docs`
+- `GET /openapi.json` is public on purpose, so anyone can explore the API. The public deployment has no `/docs`
   page (Swagger needs third-party script, which our CSP blocks).
 - `GET /api/v1/metrics/summary` is public: it returns only aggregate held-out metrics and the number of demo cases.
 - `GET /ready` is public: it reports whether the database and each model set are loaded.
