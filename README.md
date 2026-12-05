@@ -2,7 +2,7 @@
 
 **A pre-operative “virtual molecular biopsy” for brain tumours, one that knows when you still need a real one.**
 
-**Live demo: [cerebroid-app.onrender.com](https://cerebroid-app.onrender.com)** · sign in with `evaluator` /
+**Live demo: [cerebroid-app-yoc9.onrender.com](https://cerebroid-app-yoc9.onrender.com)** · sign in with `evaluator` /
 `vbx-eval-fcd664d1` (hosted on a free tier: the first load after a quiet spell can take about a minute)
 
 Cerebroid reads a glioma patient’s MRI together with their age and sex and estimates the molecular markers that
